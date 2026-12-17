@@ -37,6 +37,8 @@ namespace CarsShop.Configurations.Extensions
             services.AddScoped<ITableOfRequests, RequestService>();
 
 
+            services.AddScoped<IRefreshTokenService,RefreshTokenService>();
+
 
             var jwtSection = configuration.GetSection("JWTInfo");
             var jwtInfo = jwtSection.Get<JWTInfo>();
@@ -51,7 +53,8 @@ namespace CarsShop.Configurations.Extensions
                 {
                     policy.WithOrigins("http://localhost:4200")
                           .AllowAnyHeader()
-                          .AllowAnyMethod();
+                          .AllowAnyMethod()
+                           .AllowCredentials();
                 });
             });
 
